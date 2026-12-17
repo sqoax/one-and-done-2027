@@ -1,0 +1,59 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Sample season · One &amp; Done</title>
+<link rel="stylesheet" href="styles.css"><script defer src="archive.js"></script></head>
+<body><div class="app-shell"><header class="top-bar"><a href="/" class="brand-lockup"><b>← Practice</b></a><strong>Sample season</strong></header>
+<main class="app-main"><div id="loadingState">Loading archive…</div>
+<section class="screen active" id="screen-board" aria-labelledby="boardTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Board</p>
+          <h1 id="boardTitle">Standings</h1>
+        </div>
+        <div id="boardContent"></div>
+      </section>
+
+      <section class="screen" id="screen-history" aria-labelledby="historyTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Season Log</p>
+          <h1 id="historyTitle">History</h1>
+        </div>
+        <div class="segmented-control" role="tablist" aria-label="History views">
+          <button class="segment active" type="button" data-history-view="tournaments">Tournaments</button>
+          <button class="segment" type="button" data-history-view="players">Players</button>
+          <button class="segment" type="button" data-history-view="golfers">Golfers</button>
+        </div>
+        <div id="historyContent"></div>
+      </section>
+
+      <section class="screen" id="screen-stats" aria-labelledby="statsTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Insights</p>
+          <h1 id="statsTitle">Stats</h1>
+        </div>
+        <div id="statsContent"></div>
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-item active" type="button" data-screen="board">
+        <span>Board</span>
+      </button>
+      <button class="nav-item" type="button" data-screen="history">
+        <span>History</span>
+      </button>
+      <button class="nav-item" type="button" data-screen="stats">
+        <span>Stats</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

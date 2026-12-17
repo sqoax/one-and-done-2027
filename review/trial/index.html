@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#103e31" />
+    <title>One &amp; Done · Practice</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/bundle.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="top wrap">
+        <a href="/" class="brand"
+          ><svg viewBox="0 0 40 44" width="35" aria-hidden="true">
+            <ellipse cx="20" cy="35" rx="18" ry="6" fill="#afce8b" />
+            <ellipse cx="17" cy="35" rx="5" ry="2" fill="#163d31" />
+            <path d="M17 35V3" stroke="#174532" stroke-width="2.4" />
+            <path d="M18 3L36 10L18 16Z" fill="#e7ab25" /></svg
+          >One &amp; Done</a
+        >
+        <span class="archive">Phone trial</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <div class="eyebrow"><i></i> Practice only</div>
+        <h1>Weekly picks</h1>
+        <div id="timer">Checking the clock…</div>
+        <p id="times">Five-minute test rounds</p>
+      </div>
+      <div class="tools">
+        <label for="round">Round</label
+        ><select id="round">
+          <option>Current</option>
+        </select>
+        <button class="link" id="refresh">↻ Refresh</button>
+      </div>
+      <div class="alert" id="error" role="alert" hidden></div>
+      <div class="grid">
+        <section id="entry">
+          <div class="row">
+            <div class="kicker">Your entry</div>
+            <button class="link" id="logout" hidden>Switch player</button>
+          </div>
+          <h2 id="headline">Make a pick</h2>
+          <p id="hint">
+            Try the new encrypted format. Practice picks don’t affect the
+            season.
+          </p>
+          <div id="picker">
+            <label for="golfer">Choose a golfer</label>
+            <div class="inputwrap">
+              <span aria-hidden="true">⌕</span
+              ><input
+                id="golfer"
+                type="search"
+                autocomplete="off"
+                autocapitalize="words"
+                spellcheck="false"
+                maxlength="48"
+                placeholder="Search golfers"
+                aria-controls="choices"
+              />
+            </div>
+            <div id="choices" hidden></div>
+          </div>
+          <div id="mine" hidden></div>
+          <button id="submit" class="primary" disabled>
+            Seal pick with passkey
+          </button>
+          <div id="identity">
+            <button id="join" class="primary">Set up a passkey</button>
+            <button id="login" class="alt">Use an existing passkey</button>
+          </div>
+          <p id="help" class="help">
+            Your device encrypts the golfer before sending it. The board shows
+            who submitted and when. Golfers stay hidden until reveal.
+          </p>
+          <div id="message" role="status" hidden></div>
+        </section>
+        <section id="league">
+          <div class="row">
+            <div class="kicker">League board</div>
+            <span id="counter">0 / 10</span>
+          </div>
+          <h2 id="boardTitle">Who’s in?</h2>
+          <div id="list"></div>
+          <div class="row bottom">
+            <small id="status">Checking receipts…</small
+            ><button class="link" id="download" disabled>Save records ↓</button>
+          </div>
+        </section>
+      </div>
+      <details>
+        <summary>How does practice work?</summary>
+        <p>
+          A new round starts every five minutes. Submit or change your pick
+          during the first four and a half minutes. The last accepted pick
+          counts. Earlier encrypted revisions can also open after release if
+          someone saved them.
+        </p>
+        <p>
+          At close, the Worker signs the final list. Fifteen seconds later, your
+          browser looks for a public Quicknet signature. If it arrives late, the
+          page keeps trying. Return to a previous round to see the results.
+        </p>
+        <p>
+          Scan the private QR code, then approve each pick
+          with your device. A passkey can use Face ID, Touch ID or a device PIN.
+          The league never receives biometric data.
+        </p>
+        <p>
+          This local trial uses the 2026 roster and golfer list. Independent
+          hosting and the official 2027 schedule are still pending.
+        </p>
+      </details>
+      <details>
+        <summary>Verify a saved record</summary>
+        <p>
+          Choose a receipt or board from this installation. Verification checks
+          the signatures and compares the record with the stored round.
+        </p>
+        <input id="import" type="file" accept=".json,application/json" />
+        <p id="verification" role="status"></p>
+      </details>
+    </main>
+    <dialog id="enroll">
+      <form id="setup" autocomplete="off">
+        <div class="row">
+          <div class="kicker">Practice access</div>
+          <button type="button" class="link" id="cancel">Cancel</button>
+        </div>
+        <h2>Join the league</h2>
+        <p>This QR invitation is for phone practice only. Use your iPhone’s passkey prompt to enroll.</p>
+<input type="hidden" id="invite" value="phone">
+<p id="joinError" role="alert"></p>
+        <button id="create" class="primary">Create passkey</button>
+      </form>
+    </dialog>
+  </body>
+</html>

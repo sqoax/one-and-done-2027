@@ -1,0 +1,28 @@
+{
+  "dependencies": {
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1",
+    "tlock-js": "0.9.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.0",
+    "wrangler": "4.158.0"
+  },
+  "name": "one-done-practice",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "invites": "node scripts/invites.js",
+    "build": "node scripts/build.js && node scripts/verifier.js",
+    "dev": "npm run setup && npm run build && wrangler dev --local --ip 127.0.0.1 --port 8787 --show-interactive-dev-session=false",
+    "test": "node --test test/*.test.js",
+    "practice": "node test/practice.js",
+    "check": "npm test && npm run build && wrangler deploy --dry-run",
+    "calendar": "node scripts/calendar.js",
+    "test:server": "npm run setup && npm run build && wrangler dev --local --ip 127.0.0.1 --port 8787 --show-interactive-dev-session=false --persist-to .private/test-state --var DISPOSABLE:yes",
+    "compare": "node scripts/compare.js",
+    "review": "node scripts/reproduce.js && npm test"
+  },
+  "private": true
+}
