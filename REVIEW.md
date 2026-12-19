@@ -34,10 +34,10 @@ Use the commands in the [README](README.md). There are two separate practice ins
 
 ## Before real play
 
-These are outstanding requirements for the league, not claims about this trial.
+The following items remain open before league play.
 
-- Have a trusted party independent of the commissioner build a pinned commit and compare its outputs. Publish the release hashes, exact origin, roster, verification key and approved deadlines to the league through an independent channel. Do not load live code from a moving GitHub branch.
-- Check who can change the hosting account, DNS, Worker, redirects, build pipeline, tokens, signing keys and recovery accounts. The commissioner must have no unilateral path to change the client or redirect players. Review the custodian's own powers and require independent approval for changes. Players should bookmark the agreed address instead of entering through a commissioner-controlled page.
+- Have an independent reviewer build the agreed commit and compare the results. Publish the release hashes, exact origin, roster, verification key and approved deadlines to the league through an independent channel. Do not load live code from a moving GitHub branch.
+- Check who can change the hosting account, DNS, Worker, redirects, build pipeline, tokens, signing keys and recovery accounts. Separate league administration from release and account recovery permissions. Require independent approval for code and routing changes. Players should bookmark the agreed address and open it directly.
 - Replace the practice slot logic with the approved calendar in both client and Worker. Verify each UTC cutoff and future Quicknet round, including daylight saving changes. [The calendar compiler](src/calendar.js) currently only previews a sample. Schedule edits cannot retarget existing ciphertext.
-- Witness player enrollment, account recovery and changes. Store an independently timestamped copy of the signed list and ciphertexts before the beacon. Check every player's saved receipt. A signer can omit entries, sign conflicting lists or assert a false time. A signature alone cannot prevent that.
+- Witness player enrollment, account recovery and changes. Store an independently timestamped copy of the signed list and ciphertexts before the beacon. Compare the list with each player's saved receipt and check the independent timestamp against the deadline.
 - Agree in advance how to handle missing records, invalid golfers, repeat picks, cancellations and late beacons. There is no early-opening recovery key.

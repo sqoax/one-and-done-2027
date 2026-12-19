@@ -1,26 +1,36 @@
-# One & Done • Can the commissioner see my pick?
+# One & Done 2027
 
-**Practice build for public review.** The browser encrypts the golfer before it sends a pick. Someone with a copy of the database and the receipt signing key should be unable to open that encrypted pick early, assuming the reviewed client, a secure device and an honest threshold of drand operators.
+## League transparency
 
-**There is still a way to cheat if the commissioner controls the website.** A website owner could deliver different code to one phone and copy the name before encryption. Publishing code here lets people inspect it. It cannot prove what every player ran. This practice setup is still operator-controlled. Do not use it for real competition.
+This is the **2027 practice version**. You can see how the app handles picks, follow changes to the code, and check the results of each test run. The current league site runs separately.
 
-## Inspect the 2027 Cloudflare build
+[View test results](https://github.com/sqoax/one-and-done-2027/actions/workflows/review.yml) · [See what changed](https://github.com/sqoax/one-and-done-2027/commits/main/) · [Browse the code](src)
 
-[View the server code](src/worker.js) · [Check the Cloudflare settings](review/wrangler.json) · [See builds and deployment records](https://github.com/sqoax/one-and-done-2027/actions/workflows/review.yml)
+## How your pick works
 
-Each review build lists the files and fingerprints for that commit. The [Cloudflare guide](CLOUDFLARE.md) shows how to check a package and tell whether a deployment ran. The current league site runs separately.
+1. **Choose a golfer.** The search runs on your device. When you submit, the app encrypts your pick before sending it to the server.
+2. **Confirm and save.** Approve the pick with your passkey. Each accepted submission gets a signed receipt showing the time and revision number. Select **Save receipt** to keep a copy.
+3. **Change your mind?** You can update your pick until entries close. Your latest accepted pick counts.
+4. **See the results.** At the deadline, the app records the final list of entries. A public timing service called [drand](https://docs.drand.love/docs/timelock-encryption/) provides the signal that lets the app reveal the picks.
 
-## What happens when you pick a golfer?
+Practice rounds last five minutes. Entries close 30 seconds before the next round, and the reveal is scheduled for 15 seconds after entries close. The [sample calendar](calendar.example.json) shows how a season schedule would work.
 
-1. Your phone looks up the golfer locally and seals the choice for a particular future [drand Quicknet round](https://docs.drand.love/docs/timelock-encryption/). The encrypted block has the same size for short and long names.
-2. Your passkey authorizes the submission. The server sees your player ID, submission time, revision and encrypted entry. It signs a receipt that you can save.
-3. When entries close, the server signs a list of the latest picks. After Quicknet publishes the matching signature, anyone with the encrypted picks can open them. Changing the server clock or editing a date in the database cannot generate that signature.
+## What the tests check
 
-Practice rounds last five minutes. Submissions close 30 seconds before the next round starts. Reveal is scheduled 15 seconds after close. The [example season calendar](calendar.example.json) is a preview only.
+The practice league includes ten simulated players. Three changed their picks before the deadline. The tests check that the final board shows each player's latest selection and that the signed receipts match the entries. They also compare six files from a phone trial with copies rebuilt from the published code.
 
-## Check the evidence yourself
+[Explore the practice round](review/fixture) · [Read the technical review guide](REVIEW.md) · [Try the app locally](PRACTICE.md)
 
-Use the exact commit you were given. Inspect the [review guide](REVIEW.md), [scripts](scripts) and [dependency lockfile](package-lock.json) before running code in an isolated checkout. With Node.js 24 and npm, run
+## Cloudflare builds
+
+Each review build lists the files GitHub prepared for that version. The [Cloudflare guide](CLOUDFLARE.md) explains how to compare those files and see whether a deployment ran.
+
+[View the server code](src/worker.js) · [Check the Cloudflare settings](review/wrangler.json) · [See build records](https://github.com/sqoax/one-and-done-2027/actions/workflows/review.yml)
+
+<details>
+<summary>Run the checks yourself</summary>
+
+Use a clean copy of the version you want to review. With Node.js 24 and npm, run
 
 ```sh
 git rev-parse HEAD
@@ -28,14 +38,6 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run review
 ```
 
-The review runs offline after dependency installation. It needs no Cloudflare account, private keys, invitation codes or player data.
+After installation, the checks run offline with public test data. They use the [recorded drand round](https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/34908307). You can inspect the [test scripts](test), [automated workflow](.github/workflows/review.yml), and [preseason checklist](REVIEW.md#before-real-play).
 
-- Rebuild the phone trial and compare six files to a recorded HTTPS sample.
-- Verify ten simulated players' receipts and the signed final list. Open the picks with a real [published Quicknet signature](https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/34908307).
-- Check that the verifier rejects changed picks, a missing entry from the signed list, forged data and an earlier beacon even when the clock is advanced.
-
-[Run the local app](PRACTICE.md) · [Trace the code and check delivery](REVIEW.md) · [Automated checks](.github/workflows/review.yml)
-
-## What must change before real play?
-
-An independent custodian must control the exact submission address, hosting, releases and account recovery. Players should open that address directly. Freeze the real schedule and verification keys in the reviewed release, and have an independent witness retain the final list before reveal. [The launch checklist](REVIEW.md#before-real-play) explains how to check those claims. No production deployment is included.
+</details>
