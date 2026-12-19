@@ -4,6 +4,12 @@
 
 **There is still a way to cheat if the commissioner controls the website.** A website owner could deliver different code to one phone and copy the name before encryption. Publishing code here lets people inspect it. It cannot prove what every player ran. This practice setup is still operator-controlled. Do not use it for real competition.
 
+## Inspect the 2027 Cloudflare build
+
+[View the server code](src/worker.js) · [Check the Cloudflare settings](review/wrangler.json) · [See builds and deployment records](https://github.com/sqoax/one-and-done-2027/actions/workflows/review.yml)
+
+Each review build lists the files and fingerprints for that commit. The [Cloudflare guide](CLOUDFLARE.md) shows how to check a package and tell whether a deployment ran. The current league site runs separately.
+
 ## What happens when you pick a golfer?
 
 1. Your phone looks up the golfer locally and seals the choice for a particular future [drand Quicknet round](https://docs.drand.love/docs/timelock-encryption/). The encrypted block has the same size for short and long names.
