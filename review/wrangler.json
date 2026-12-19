@@ -1,0 +1,20 @@
+{
+  "name": "one-done-2027-review",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "upload_source_maps": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "LEAGUE", "class_name": "PracticeLeague" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PracticeLeague"] }],
+  "vars": { "APP_ORIGIN": "http://localhost:8787" }
+}

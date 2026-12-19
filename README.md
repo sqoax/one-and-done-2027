@@ -21,6 +21,12 @@ The practice league includes ten simulated players. Three changed their picks be
 
 [Explore the practice round](review/fixture) · [Read the technical review guide](REVIEW.md) · [Try the app locally](PRACTICE.md)
 
+## Cloudflare builds
+
+Each review build lists the files GitHub prepared for that version. The [Cloudflare guide](CLOUDFLARE.md) explains how to compare those files and see whether a deployment ran.
+
+[View the server code](src/worker.js) · [Check the Cloudflare settings](review/wrangler.json) · [See build records](https://github.com/sqoax/one-and-done-2027/actions/workflows/review.yml)
+
 <details>
 <summary>Run the checks yourself</summary>
 
