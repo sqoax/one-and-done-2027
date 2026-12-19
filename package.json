@@ -22,7 +22,8 @@
     "calendar": "node scripts/calendar.js",
     "test:server": "npm run setup && npm run build && wrangler dev --local --ip 127.0.0.1 --port 8787 --show-interactive-dev-session=false --persist-to .private/test-state --var DISPOSABLE:yes",
     "compare": "node scripts/compare.js",
-    "review": "node scripts/reproduce.js && npm test"
+    "review": "node scripts/reproduce.js && npm test",
+    "cloudflare:review": "node scripts/cloudflare-review.js"
   },
   "private": true
 }

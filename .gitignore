@@ -18,3 +18,7 @@ logs/
 .DS_Store
 connection.json
 invites.json
+
+# Disposable 2027 review build
+/review-dist/
+/.review-build-*/
